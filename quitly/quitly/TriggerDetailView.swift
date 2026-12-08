@@ -71,7 +71,7 @@ struct TriggerDetailView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(NSLocalizedString("trigger_detail_title", comment: ""))
                     .font(.system(size: 24, weight: .black, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
                 Text(NSLocalizedString("trigger_detail_subtitle", comment: ""))
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundStyle(Color.textSecondary)
@@ -139,7 +139,7 @@ struct TriggerDetailView: View {
                         HStack {
                             Text(reason.label)
                                 .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                             Spacer()
                             Text("\(count)")
                                 .font(.system(size: 14, weight: .bold, design: .rounded))
@@ -212,7 +212,7 @@ struct TriggerDetailView: View {
                 Text(String(format: NSLocalizedString("trigger_insight_main", comment: ""),
                             reason.label.lowercased()))
                     .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
                     .lineSpacing(3)
             }
             Spacer()
@@ -257,7 +257,7 @@ struct TriggerDetailView: View {
                 // Relapse
                 contextCard(
                     icon: "exclamationmark.triangle.fill",
-                    color: .red.opacity(0.8),
+                    color: .roseMuted.opacity(0.8),
                     title: NSLocalizedString("trigger_detail_slipped", comment: ""),
                     count: relapseCount
                 )
@@ -283,7 +283,7 @@ struct TriggerDetailView: View {
             }
             Text("\(count)")
                 .font(.system(size: 22, weight: .black, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.textPrimary)
             Text(title)
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.textSecondary)
@@ -341,12 +341,12 @@ struct TriggerDetailView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(log.reason.label)
                                 .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                             Text(log.context == "stayStrong"
                                  ? NSLocalizedString("trigger_detail_resisted_label", comment: "")
                                  : NSLocalizedString("trigger_detail_slipped_label", comment: ""))
                                 .font(.system(size: 11, weight: .medium, design: .rounded))
-                                .foregroundStyle(log.context == "stayStrong" ? Color.greenClean : Color.red.opacity(0.8))
+                                .foregroundStyle(log.context == "stayStrong" ? Color.greenClean : Color.roseMuted.opacity(0.8))
                         }
 
                         Spacer()

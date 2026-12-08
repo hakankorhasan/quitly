@@ -59,14 +59,14 @@ struct NextRewardProgressView: View {
                                 .tracking(0.5)
                             Text(reward.title)
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                                 .lineLimit(1)
                         }
 
                         Spacer()
 
                         // Yüzde
-                        Text("\(Int(progress * 100))%")
+                        Text(progress.formatted(.percent.precision(.fractionLength(0))))
                             .font(.system(size: 18, weight: .black, design: .rounded))
                             .foregroundStyle(progress >= 1.0 ? Color.greenClean : Color.goldAccent)
                     }
@@ -104,7 +104,7 @@ struct NextRewardProgressView: View {
 
                         Spacer()
 
-                        Text("\(Int(habit.moneySaved))\(habit.currencySymbol) / \(Int(reward.price))\(habit.currencySymbol)")
+                        Text("\(withCurrency("\(Int(habit.moneySaved))", habit.currencySymbol)) / \(withCurrency("\(Int(reward.price))", habit.currencySymbol))")
                             .font(.system(size: 12, weight: .semibold, design: .rounded))
                             .foregroundStyle(Color.textMuted)
                     }
@@ -125,7 +125,7 @@ struct NextRewardProgressView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(NSLocalizedString("rewards_store_title", comment: ""))
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                             Text(NSLocalizedString("next_reward_empty", comment: ""))
                                 .font(.system(size: 12, weight: .regular, design: .rounded))
                                 .foregroundStyle(Color.textSecondary)

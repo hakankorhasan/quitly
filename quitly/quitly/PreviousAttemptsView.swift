@@ -32,7 +32,7 @@ struct PreviousAttemptsView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(NSLocalizedString("attempts_title", comment: ""))
                             .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.textPrimary)
                         Text(NSLocalizedString("attempts_empty", comment: ""))
                             .font(.system(size: 12, weight: .regular, design: .rounded))
                             .foregroundStyle(Color.textSecondary)
@@ -172,7 +172,7 @@ private struct AttemptRow: View {
                         .foregroundStyle(Color.soberBlue)
                     Text(String(format: NSLocalizedString("attempts_row_days", comment: ""), record.streakDays))
                         .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.textPrimary)
                 }
                 Text(record.durationLabel)
                     .font(.system(size: 11, weight: .regular, design: .rounded))

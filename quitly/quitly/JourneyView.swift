@@ -31,7 +31,7 @@ struct JourneyView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(NSLocalizedString("journey_tab_title", comment: ""))
                                 .font(.system(size: 22, weight: .black, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                             Text(NSLocalizedString("journey_tab_subtitle", comment: ""))
                                 .font(.system(size: 13, weight: .regular, design: .rounded))
                                 .foregroundStyle(Color.textSecondary)
@@ -92,7 +92,7 @@ struct JourneyView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(NSLocalizedString("rewards_store_title", comment: ""))
                         .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.textPrimary)
 
                     let affordable = habit.rewards.filter { !$0.isPurchased && habit.moneySaved >= $0.price }.count
                     if affordable > 0 {

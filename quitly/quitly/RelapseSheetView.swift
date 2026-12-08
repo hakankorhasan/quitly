@@ -20,13 +20,13 @@ struct RelapseSheetView: View {
 
                 Image(systemName: "heart.slash.fill")
                     .font(.system(size: 60))
-                    .foregroundStyle(Color.red.opacity(0.8))
+                    .foregroundStyle(Color.roseMuted.opacity(0.8))
 
                 Spacer().frame(height: 20)
 
                 Text(NSLocalizedString("relapse_title", comment: ""))
                     .font(.system(size: 24, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
 
                 Spacer().frame(height: 12)
 
@@ -47,7 +47,7 @@ struct RelapseSheetView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(habit.streakDays) \(NSLocalizedString("home_days_clean", comment: ""))")
                             .font(.system(size: 18, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.textPrimary)
                         Text(NSLocalizedString("relapse_streak_reminder", comment: ""))
                             .font(.system(size: 13, weight: .regular, design: .rounded))
                             .foregroundStyle(Color.textSecondary)
@@ -97,18 +97,18 @@ struct RelapseSheetView: View {
                     // Uyarı ikonu
                     ZStack {
                         Circle()
-                            .fill(Color.red.opacity(0.15))
+                            .fill(Color.roseMuted.opacity(0.15))
                             .frame(width: 90, height: 90)
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.system(size: 40))
-                            .foregroundStyle(Color.red.opacity(0.9))
+                            .foregroundStyle(Color.roseMuted.opacity(0.9))
                     }
 
                     Spacer().frame(height: 24)
 
                     Text(NSLocalizedString("relapse_confirm_title", comment: ""))
                         .font(.system(size: 22, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.textPrimary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 32)
 
@@ -153,10 +153,10 @@ struct RelapseSheetView: View {
                         } label: {
                             Text(NSLocalizedString("relapse_confirm_action", comment: ""))
                                 .font(.system(size: 16, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 52)
-                                .background(Color.red.opacity(0.85))
+                                .background(Color.roseMuted.opacity(0.85))
                                 .clipShape(RoundedRectangle(cornerRadius: 16))
                         }
                         .padding(.horizontal, 24)

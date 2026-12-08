@@ -39,7 +39,7 @@ struct TriggerInsightView: View {
 
                 Text(NSLocalizedString("trigger_question", comment: ""))
                     .font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
                     .multilineTextAlignment(.center)
 
                 Text(NSLocalizedString("trigger_subtitle", comment: ""))
@@ -100,7 +100,7 @@ struct TriggerInsightView: View {
 
                                 Text(reason.label)
                                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Color.textPrimary)
 
                                 Spacer()
 

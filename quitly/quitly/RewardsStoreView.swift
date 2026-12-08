@@ -185,11 +185,11 @@ struct RewardCardView: View {
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundStyle(Color.greenClean)
                 } else if affordable {
-                    Text("\(Int(reward.price))\(habit.currencySymbol) • \(NSLocalizedString("reward_available", comment: ""))")
+                    Text("\(withCurrency("\(Int(reward.price))", habit.currencySymbol)) • \(NSLocalizedString("reward_available", comment: ""))")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundStyle(Color.greenClean)
                 } else {
-                    Text("\(Int(reward.price))\(habit.currencySymbol) • \(NSLocalizedString("reward_locked", comment: ""))")
+                    Text("\(withCurrency("\(Int(reward.price))", habit.currencySymbol)) • \(NSLocalizedString("reward_locked", comment: ""))")
                         .font(.system(size: 13, weight: .regular, design: .rounded))
                         .foregroundStyle(Color.textSecondary)
                 }
@@ -209,7 +209,7 @@ struct RewardCardView: View {
                 } label: {
                     Text(NSLocalizedString("reward_claim_action", comment: ""))
                         .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.onAccent)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background(Color.greenClean)
@@ -305,7 +305,7 @@ struct AddRewardSheet: View {
                     } label: {
                         Text(NSLocalizedString("reward_add_save", comment: ""))
                             .font(.system(size: 16, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.textPrimary)
                             .frame(maxWidth: .infinity)
                             .frame(height: 54)
                             .background(title.isEmpty || priceStr.isEmpty ? Color.textMuted : Color.greenClean)

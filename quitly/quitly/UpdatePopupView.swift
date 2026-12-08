@@ -46,7 +46,7 @@ struct UpdatePopupView: View {
 
                         Image(systemName: "arrow.down.app.fill")
                             .font(.system(size: 32, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.textPrimary)
                             .scaleEffect(iconPulse ? 1.08 : 1.0)
                     }
                     .shadow(color: Color.fireOrange.opacity(0.4), radius: 12)
@@ -58,7 +58,7 @@ struct UpdatePopupView: View {
                 // ── Title ──────────────────────────────────────
                 Text(NSLocalizedString("update_title", comment: ""))
                     .font(.system(size: 22, weight: .black, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
                     .multilineTextAlignment(.center)
 
                 Spacer().frame(height: 8)
@@ -104,7 +104,7 @@ struct UpdatePopupView: View {
                         Text(NSLocalizedString("update_button", comment: ""))
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                     }
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
                     .background(

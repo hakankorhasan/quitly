@@ -116,17 +116,27 @@ final class PremiumManager {
             currentOffering = offerings.offering(identifier: kOffering) ?? offerings.current
         } catch {
             print("[PremiumManager] fetchOffering error: \(error)")
-            errorMessage = error.localizedDescription
+            errorMessage = NSLocalizedString("paywall_product_unavailable", comment: "")
         }
     }
 
-    /// Satın alma — paketi bul ve purchase et
+    /// Default package (monthly, or the first available).
+    var defaultPackage: Package? {
+        guard let offering = currentOffering else { return nil }
+        return offering.package(identifier: kPackage) ?? offering.availablePackages.first
+    }
+
+    /// Satın alma — varsayılan paketi purchase et
     @MainActor
     func purchase() async -> Bool {
-        guard let offering = currentOffering,
-              let package = offering.package(identifier: kPackage) ?? offering.availablePackages.first
-        else {
-            errorMessage = "Product not found"
+        await purchase(package: defaultPackage)
+    }
+
+    /// Purchase a specific package chosen on the paywall.
+    @MainActor
+    func purchase(package: Package?) async -> Bool {
+        guard let package else {
+            errorMessage = NSLocalizedString("paywall_product_unavailable", comment: "")
             return false
         }
 

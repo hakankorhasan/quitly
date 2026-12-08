@@ -11,6 +11,7 @@ struct ContentView: View {
     @Environment(AppState.self) private var appState
     @Environment(PremiumManager.self) private var premiumManager
     @Query private var habits: [Habit]
+    @Environment(\.modelContext) private var modelContext // QA TEMP
     @AppStorage("setupComplete") private var setupComplete = false
     @State private var showSplash = true
     @State private var showPaywallOnLaunch = false
@@ -46,6 +47,7 @@ struct ContentView: View {
         }
         .animation(.easeInOut(duration: 0.4), value: setupComplete)
         .onAppear {
+            QATemp.seed(context: modelContext, habits: habits) // QA TEMP
             if let first = habits.first(where: { $0.isActive }) {
                 writeHabitToWidget(first, premiumManager: premiumManager)
             }

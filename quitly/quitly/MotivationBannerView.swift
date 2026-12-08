@@ -12,7 +12,7 @@ struct MotivationBannerView: View {
         HStack(spacing: 14) {
             Image(systemName: "sparkles")
                 .font(.system(size: 24))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.textPrimary)
             Text(quote)
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color.textPrimary)

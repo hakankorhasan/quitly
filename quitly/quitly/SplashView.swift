@@ -18,7 +18,7 @@ struct SplashView: View {
     var body: some View {
         ZStack {
             // Solid background
-            Color(red: 0.051, green: 0.051, blue: 0.102) // #0D0D1A
+            Color.appBG // #0D0D1A
                 .ignoresSafeArea()
 
             // Center icon
@@ -32,7 +32,7 @@ struct SplashView: View {
             // Bottom label
             VStack {
                 Spacer()
-                Text("Quit Alcohol")
+                Text(NSLocalizedString("app_name", comment: ""))
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundStyle(Color.white)
                     .padding(.bottom, 52)

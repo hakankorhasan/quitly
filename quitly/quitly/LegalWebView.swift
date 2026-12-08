@@ -22,7 +22,7 @@ struct WebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let webView = WKWebView()
         webView.navigationDelegate = context.coordinator
-        webView.backgroundColor = UIColor(red: 0.05, green: 0.05, blue: 0.10, alpha: 1)
+        webView.backgroundColor = UIColor(Color.appBG)
         webView.isOpaque = false
         webView.scrollView.backgroundColor = .clear
         return webView
@@ -79,7 +79,7 @@ struct LegalWebView: View {
 
                     Text(title)
                         .font(.system(size: 16, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.textPrimary)
 
                     Spacer()
 

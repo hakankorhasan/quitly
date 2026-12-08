@@ -230,8 +230,8 @@ struct QuitlyMediumView: View {
     private var formattedMoney: String {
         let a = computedMoneySaved(start: data.streakStart, current: currentDate, costPerDay: data.dailyCostAmount)
         return a >= 1000
-            ? String(format: "%.1fK%@", a / 1000, data.currencySymbol)
-            : "\(Int(a))\(data.currencySymbol)"
+            ? placeCurrency(String(format: "%.1fK", a / 1000), data.currencySymbol)
+            : placeCurrency("\(Int(a))", data.currencySymbol)
     }
 }
 
@@ -300,4 +300,9 @@ struct QuitlyWidget: Widget {
     QuitlyWidget()
 } timeline: {
     QuitlyEntry(date: .now, data: .placeholder)
+}
+
+/// "$12" / "£12" / "¥12" but "12₺" / "12€" / "12₽" — mirrors withCurrency() in the app.
+private func placeCurrency(_ amount: String, _ symbol: String) -> String {
+    ["$", "£", "¥"].contains(symbol) ? "\(symbol)\(amount)" : "\(amount)\(symbol)"
 }

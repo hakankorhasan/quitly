@@ -8,53 +8,59 @@
 import SwiftUI
 
 // MARK: - Color Palette
+// Calm, low-saturation palette: easy on the eyes, evokes clarity & calm
+// (sage, misty blue, warm sand) instead of neon accents.
 extension Color {
-    static let appBG        = Color(red: 0.051, green: 0.051, blue: 0.102) // #0D0D1A
-    static let cardBG       = Color(red: 0.102, green: 0.102, blue: 0.180) // #1A1A2E
-    static let cardSurface  = Color(red: 0.086, green: 0.129, blue: 0.243) // #16213E
+    static let appBG        = Color(red: 0.059, green: 0.078, blue: 0.086) // #0F1416
+    static let cardBG       = Color(red: 0.090, green: 0.122, blue: 0.133) // #171F22
+    static let cardSurface  = Color(red: 0.110, green: 0.149, blue: 0.161) // #1C2629
 
-    // Primary accent — calm blue (replaces fireOrange)
-    static let soberBlue    = Color(red: 0.231, green: 0.510, blue: 0.965) // #3B82F6
-    // Secondary accent — teal/aqua (replaces purpleAccent)
-    static let aquaTeal     = Color(red: 0.024, green: 0.714, blue: 0.831) // #06B6D4
-    // Success green — stays the same
-    static let greenClean   = Color(red: 0.063, green: 0.725, blue: 0.506) // #10B981
-    // Warm amber for achievements
-    static let amberGold    = Color(red: 0.961, green: 0.620, blue: 0.043) // #F59E0B
-    // Gold for premium
-    static let goldAccent   = Color(red: 0.961, green: 0.620, blue: 0.043) // #F59E0B
+    // Primary accent — soft sage teal
+    static let soberBlue    = Color(red: 0.490, green: 0.702, blue: 0.651) // #7DB3A6
+    // Secondary accent — misty blue
+    static let aquaTeal     = Color(red: 0.561, green: 0.667, blue: 0.761) // #8FAAC2
+    // Progress / success — soft sage green
+    static let greenClean   = Color(red: 0.576, green: 0.761, blue: 0.627) // #93C2A0
+    // Warm sand for achievements & money
+    static let amberGold    = Color(red: 0.831, green: 0.706, blue: 0.514) // #D4B483
+    static let goldAccent   = amberGold
+    // Muted rose for slips / warnings (instead of pure red)
+    static let roseMuted    = Color(red: 0.816, green: 0.549, blue: 0.549) // #D08C8C
+
+    /// Text/icon colour on top of filled accent surfaces (buttons).
+    static let onAccent     = appBG
 
     // Legacy aliases (so existing code doesn't break)
     static let fireOrange   = soberBlue
     static let purpleAccent = aquaTeal
 
-    // Text
-    static let textPrimary  = Color(red: 0.976, green: 0.980, blue: 0.984) // #F9FAFB
-    static let textSecondary = Color(red: 0.612, green: 0.639, blue: 0.686) // #9CA3AF
-    static let textMuted    = Color(red: 0.294, green: 0.337, blue: 0.396) // #4B5563
+    // Text — off-white instead of pure white to reduce glare
+    static let textPrimary   = Color(red: 0.906, green: 0.925, blue: 0.918) // #E7ECEA
+    static let textSecondary = Color(red: 0.604, green: 0.651, blue: 0.639) // #9AA6A3
+    static let textMuted     = Color(red: 0.337, green: 0.384, blue: 0.373) // #56625F
 }
 
 // MARK: - Gradients
 enum AppGradient {
     static let background = LinearGradient(
-        colors: [Color(red: 0.051, green: 0.051, blue: 0.102),
-                 Color(red: 0.039, green: 0.090, blue: 0.208)],
+        colors: [Color.appBG,
+                 Color(red: 0.067, green: 0.098, blue: 0.106)], // #11191B
         startPoint: .top, endPoint: .bottom
     )
     static let fire = LinearGradient(
-        colors: [.soberBlue, Color(red: 0.118, green: 0.392, blue: 0.878)],
+        colors: [.soberBlue, Color(red: 0.420, green: 0.627, blue: 0.580)], // → #6BA094
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
     static let purple = LinearGradient(
-        colors: [.aquaTeal, Color(red: 0.016, green: 0.569, blue: 0.686)],
+        colors: [.aquaTeal, Color(red: 0.478, green: 0.588, blue: 0.690)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
     static let green = LinearGradient(
-        colors: [.greenClean, Color(red: 0.024, green: 0.588, blue: 0.412)],
+        colors: [.greenClean, Color(red: 0.494, green: 0.682, blue: 0.545)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
     static let gold = LinearGradient(
-        colors: [.amberGold, Color(red: 0.851, green: 0.451, blue: 0.008)],
+        colors: [.amberGold, Color(red: 0.749, green: 0.624, blue: 0.435)],
         startPoint: .topLeading, endPoint: .bottomTrailing
     )
 }
@@ -69,9 +75,9 @@ struct GlassCard: ViewModifier {
                     .fill(Color.cardBG)
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius)
-                            .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
+                            .strokeBorder(Color.white.opacity(0.06), lineWidth: 1)
                     )
-                    .shadow(color: .black.opacity(0.4), radius: 12, x: 0, y: 4)
+                    .shadow(color: .black.opacity(0.25), radius: 10, x: 0, y: 4)
             )
     }
 }
@@ -87,14 +93,14 @@ struct FireButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 17, weight: .bold, design: .rounded))
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.onAccent)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 18)
             .background(
                 RoundedRectangle(cornerRadius: 16)
                     .fill(AppGradient.fire)
-                    .shadow(color: Color.soberBlue.opacity(configuration.isPressed ? 0.2 : 0.5),
-                            radius: 16, x: 0, y: 6)
+                    .shadow(color: .black.opacity(configuration.isPressed ? 0.15 : 0.3),
+                            radius: 10, x: 0, y: 4)
             )
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
             .brightness(configuration.isPressed ? -0.05 : 0)

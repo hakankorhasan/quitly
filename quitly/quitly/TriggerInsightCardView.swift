@@ -85,9 +85,9 @@ struct TriggerInsightCardView: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(String(format: NSLocalizedString("trigger_insight_main", comment: ""),
-                                    top.label.lowercased()))
+                                    top.label.lowercased(with: .current)))
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.textPrimary)
                             .lineSpacing(3)
                     }
                 }
@@ -108,7 +108,9 @@ struct TriggerInsightCardView: View {
                             Text(reason.label)
                                 .font(.system(size: 12, weight: .medium, design: .rounded))
                                 .foregroundStyle(Color.textSecondary)
-                                .frame(width: 80, alignment: .leading)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                                .frame(width: 96, alignment: .leading)
 
                             GeometryReader { geo in
                                 ZStack(alignment: .leading) {
@@ -165,7 +167,7 @@ struct TriggerInsightCardView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(NSLocalizedString("trigger_insight_title", comment: ""))
                     .font(.system(size: 15, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
                 Text(NSLocalizedString("trigger_detail_empty_card", comment: ""))
                     .font(.system(size: 12, weight: .regular, design: .rounded))
                     .foregroundStyle(Color.textSecondary)

@@ -94,7 +94,7 @@ struct StreakCounterView: View {
                     // Day count — counting-up animation
                     Text("\(countedDays)")
                         .font(.system(size: 76, weight: .black, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.textPrimary)
                         .shadow(color: Color.fireOrange.opacity(0.25), radius: 12)
                         .contentTransition(.numericText())
                         .animation(.spring(response: 0.4, dampingFraction: 0.6), value: countedDays)

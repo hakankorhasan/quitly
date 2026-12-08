@@ -38,7 +38,7 @@ enum TriggerReason: String, Codable, CaseIterable {
 
     var color: Color {
         switch self {
-        case .stress:       return .red.opacity(0.8)
+        case .stress:       return .roseMuted.opacity(0.8)
         case .social:       return .soberBlue
         case .bored:        return .textSecondary
         case .habit:        return .amberGold

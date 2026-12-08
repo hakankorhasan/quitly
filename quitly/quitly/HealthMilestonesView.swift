@@ -7,35 +7,74 @@ import SwiftUI
 
 struct HealthMilestonesView: View {
     let habit: Habit
+    @State private var sharingMilestone: HealthMilestone?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack {
+            HStack(spacing: 8) {
+                Image(systemName: "heart.text.square.fill")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(Color.greenClean)
                 Text(NSLocalizedString("home_health_journey", comment: ""))
-                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color.textSecondary)
                     .textCase(.uppercase)
                     .tracking(0.5)
                 Spacer()
                 let unlocked = HealthMilestone.all.filter { habit.streakHoursTotal >= $0.hours }.count
                 Text("\(unlocked)/\(HealthMilestone.all.count)")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .font(.system(size: 11, weight: .bold, design: .rounded))
                     .foregroundStyle(Color.greenClean)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Color.greenClean.opacity(0.12)))
             }
-            .padding(.horizontal, 4)
 
+            ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(HealthMilestone.all) { milestone in
+                        let unlocked = habit.streakHoursTotal >= milestone.hours
                         MilestoneCard(milestone: milestone, hoursElapsed: habit.streakHoursTotal)
+                            .id(milestone.id)
+                            .overlay(alignment: .topTrailing) {
+                                if unlocked {
+                                    Image(systemName: "square.and.arrow.up")
+                                        .font(.system(size: 8, weight: .bold))
+                                        .foregroundStyle(milestone.color.opacity(0.8))
+                                        .padding(6)
+                                }
+                            }
+                            .onTapGesture {
+                                guard unlocked else { return }
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                sharingMilestone = milestone
+                            }
                     }
                 }
                 .padding(.vertical, 4)
                 .padding(.horizontal, 2)
             }
+            .onAppear {
+                // Bring the next milestone into view instead of always starting at "6h"
+                let next = HealthMilestone.all.first(where: { $0.hours > habit.streakHoursTotal })
+                    ?? HealthMilestone.all.last
+                if let next {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        withAnimation(.easeInOut(duration: 0.5)) {
+                            proxy.scrollTo(next.id, anchor: .center)
+                        }
+                    }
+                }
+            }
+            }
         }
-        .padding(20)
-        .glassCard()
+        .padding(18)
+        .glassCard(cornerRadius: 22)
+        .sheet(item: $sharingMilestone) { m in
+            ShareProgressSheet(habit: habit, milestone: m)
+                .presentationDragIndicator(.visible)
+        }
     }
 }
 
@@ -69,19 +108,10 @@ private struct MilestoneCard: View {
                         .frame(width: 52, height: 52)
                 }
 
-                if milestone.isCustomIcon {
-                    Image(milestone.icon)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                        .foregroundStyle(isUnlocked ? milestone.color : Color.textMuted)
-                        .opacity(isUnlocked ? 1.0 : 0.6)
-                } else {
-                    Image(systemName: milestone.icon)
-                        .font(.system(size: 20))
-                        .foregroundStyle(isUnlocked ? milestone.color : Color.textMuted)
-                        .opacity(isUnlocked ? 1.0 : 0.6)
-                }
+                Image(systemName: milestone.icon)
+                    .font(.system(size: 20))
+                    .foregroundStyle(isUnlocked ? milestone.color : Color.textMuted)
+                    .opacity(isUnlocked ? 1.0 : 0.6)
             }
 
             // Time label

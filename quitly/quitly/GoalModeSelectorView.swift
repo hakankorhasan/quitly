@@ -40,7 +40,7 @@ struct GoalModeSelectorView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(NSLocalizedString(goal.titleKey, comment: ""))
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Color.textPrimary)
                             Text(NSLocalizedString(goal.descKey, comment: ""))
                                 .font(.system(size: 12, weight: .regular, design: .rounded))
                                 .foregroundStyle(Color.textSecondary)

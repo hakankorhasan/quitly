@@ -40,7 +40,7 @@ func writeHabitToWidget(_ habit: Habit, premiumManager: PremiumManager) {
     
     let data = WidgetHabitData(
         habitName:      habit.name,
-        habitEmoji:     habit.emoji,
+        habitEmoji:     "drop.fill", // always a valid SF Symbol (old builds saved "cocktail")
         streakStart:    habit.streakStart,
         dailyCostAmount: habit.dailyCostAmount,
         currencySymbol: habit.currencySymbol,

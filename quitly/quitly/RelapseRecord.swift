@@ -18,19 +18,13 @@ struct RelapseRecord: Codable, Identifiable {
         relapseDate.timeIntervalSince(streakStart)
     }
 
+    /// Localized "3 g 4 sa 12 dk" style duration.
     var durationLabel: String {
-        let total = Int(totalSeconds)
-        let days  = total / 86400
-        let hours = (total % 86400) / 3600
-        let mins  = (total % 3600) / 60
-
-        if days > 0 {
-            return "\(days)g \(hours)s \(mins)d"
-        } else if hours > 0 {
-            return "\(hours)s \(mins)d"
-        } else {
-            return "\(mins)d"
-        }
+        let f = DateComponentsFormatter()
+        f.unitsStyle = .abbreviated
+        f.allowedUnits = totalSeconds >= 86400 ? [.day, .hour, .minute] : [.hour, .minute]
+        f.zeroFormattingBehavior = .dropLeading
+        return f.string(from: max(0, totalSeconds)) ?? ""
     }
 
     var relapseDateLabel: String {

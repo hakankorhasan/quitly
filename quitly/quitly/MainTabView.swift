@@ -12,8 +12,16 @@ enum AppTab: Int, CaseIterable {
 
     var icon: String {
         switch self {
+        case .home:     return "house"
+        case .progress: return "chart.line.uptrend.xyaxis"
+        case .settings: return "gearshape"
+        }
+    }
+
+    var selectedIcon: String {
+        switch self {
         case .home:     return "house.fill"
-        case .progress: return "chart.bar.fill"
+        case .progress: return "chart.line.uptrend.xyaxis"
         case .settings: return "gearshape.fill"
         }
     }
@@ -28,9 +36,9 @@ enum AppTab: Int, CaseIterable {
 
     var accentColor: Color {
         switch self {
-        case .home:     return .fireOrange
-        case .progress: return .purpleAccent
-        case .settings: return .textSecondary
+        case .home:     return .soberBlue
+        case .progress: return .aquaTeal
+        case .settings: return .amberGold
         }
     }
 }
@@ -39,13 +47,14 @@ struct MainTabView: View {
     @Bindable var habit: Habit
     @Environment(AppState.self) private var appState
     @State private var selectedTab: AppTab = .home
-    @State private var tabBounce: AppTab? = nil
+    @Namespace private var tabNS
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack {
             AppGradient.background.ignoresSafeArea()
+                .onAppear { if let t = QATemp.arg("-qa_tab"), let i = Int(t), let tab = AppTab(rawValue: i) { selectedTab = tab } } // QA TEMP
 
-            // Page content
+            // Page content (extends under the floating bar)
             Group {
                 switch selectedTab {
                 case .home:
@@ -57,67 +66,51 @@ struct MainTabView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            // ── Premium Bottom Nav Bar ───────────────────────────
-            bottomNavBar
+            .ignoresSafeArea(.container, edges: .bottom)
         }
-        .ignoresSafeArea(edges: .bottom)
+        .overlay(alignment: .bottom) {
+            // Soft fade so content doesn't hard-clip behind the bar
+            VStack(spacing: 0) {
+                Spacer()
+                LinearGradient(colors: [Color.appBG.opacity(0), Color.appBG.opacity(0.9)],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: 150)
+            }
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+        }
+        .overlay(alignment: .bottom) {
+            floatingTabBar
+                .padding(.bottom, 6)
+                .ignoresSafeArea(.keyboard)
+        }
     }
 
-    // MARK: - Bottom Nav Bar
-    private var bottomNavBar: some View {
-        HStack(spacing: 0) {
+    // MARK: - Floating Tab Bar
+    private var floatingTabBar: some View {
+        HStack(spacing: 4) {
             ForEach(AppTab.allCases, id: \.rawValue) { tab in
                 Button {
-                    let generator = UIImpactFeedbackGenerator(style: .light)
-                    generator.impactOccurred()
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+                    guard selectedTab != tab else { return }
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.78)) {
                         selectedTab = tab
-                        tabBounce = tab
-                    }
-                    // Reset bounce
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                        withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
-                            tabBounce = nil
-                        }
                     }
                 } label: {
                     tabItem(tab: tab)
                 }
-                .frame(maxWidth: .infinity)
+                .buttonStyle(.plain)
+                .accessibilityLabel(NSLocalizedString(tab.labelKey, comment: ""))
+                .accessibilityAddTraits(selectedTab == tab ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 14)
-        .padding(.bottom, 30)
-        .background(
-            ZStack {
-                // Frosted glass background
-                Rectangle()
-                    .fill(.ultraThinMaterial)
-                    .environment(\.colorScheme, .dark)
-
-                // Subtle top border glow
-                VStack {
-                    LinearGradient(
-                        colors: [
-                            Color.fireOrange.opacity(0.15),
-                            Color.purpleAccent.opacity(0.08),
-                            Color.clear
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(height: 0.5)
-                    Spacer()
-                }
-
-                // Dark overlay for depth
-                Rectangle()
-                    .fill(Color.black.opacity(0.2))
-            }
-            .ignoresSafeArea()
+        .padding(6)
+        .glassEffect(.regular.tint(Color.cardBG.opacity(0.55)), in: Capsule())
+        .overlay(
+            Capsule().strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
         )
+        .shadow(color: .black.opacity(0.35), radius: 18, x: 0, y: 8)
+        .padding(.horizontal, 28)
     }
 
     // MARK: - Tab Item
@@ -125,32 +118,32 @@ struct MainTabView: View {
     private func tabItem(tab: AppTab) -> some View {
         let isSelected = selectedTab == tab
 
-        VStack(spacing: 6) {
-            ZStack {
-                // Selected indicator pill
-                if isSelected {
-                    Capsule()
-                        .fill(tab.accentColor.opacity(0.15))
-                        .frame(width: 52, height: 32)
-                        .transition(.scale.combined(with: .opacity))
-                }
+        HStack(spacing: 7) {
+            Image(systemName: isSelected ? tab.selectedIcon : tab.icon)
+                .font(.system(size: 17, weight: isSelected ? .semibold : .regular))
+                .symbolEffect(.bounce, value: isSelected)
+                .frame(width: 22)
 
-                Image(systemName: tab.icon)
-                    .font(.system(size: isSelected ? 18 : 17, weight: isSelected ? .bold : .regular))
-                    .foregroundStyle(
-                        isSelected ? tab.accentColor : Color.textMuted
-                    )
-                    .scaleEffect(tabBounce == tab ? 1.2 : 1.0)
+            if isSelected {
+                Text(NSLocalizedString(tab.labelKey, comment: ""))
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .transition(.opacity.combined(with: .scale(scale: 0.8, anchor: .leading)))
             }
-            .frame(height: 32)
-
-            Text(NSLocalizedString(tab.labelKey, comment: ""))
-                .font(.system(size: 10, weight: isSelected ? .bold : .medium, design: .rounded))
-                .foregroundStyle(
-                    isSelected ? tab.accentColor : Color.textMuted
-                )
         }
-        .contentShape(Rectangle())
-        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
+        .foregroundStyle(isSelected ? tab.accentColor : Color.textSecondary)
+        .padding(.horizontal, isSelected ? 16 : 12)
+        .frame(height: 46)
+        .frame(maxWidth: isSelected ? nil : .infinity)
+        .background {
+            if isSelected {
+                Capsule()
+                    .fill(tab.accentColor.opacity(0.16))
+                    .overlay(Capsule().strokeBorder(tab.accentColor.opacity(0.25), lineWidth: 1))
+                    .matchedGeometryEffect(id: "tabPill", in: tabNS)
+            }
+        }
+        .contentShape(Capsule())
     }
 }

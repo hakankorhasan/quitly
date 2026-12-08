@@ -48,7 +48,7 @@ struct MoodCheckInView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(mood.label)
                             .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.textPrimary)
                         Text(NSLocalizedString("mood_saved_message", comment: ""))
                             .font(.system(size: 12, weight: .regular, design: .rounded))
                             .foregroundStyle(Color.textSecondary)
@@ -66,7 +66,7 @@ struct MoodCheckInView: View {
                 // Question + emoji picker
                 Text(NSLocalizedString("mood_checkin_question", comment: ""))
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.textPrimary)
 
                 HStack(spacing: 0) {
                     ForEach(Array(MoodEmoji.allCases.enumerated()), id: \.offset) { index, mood in
